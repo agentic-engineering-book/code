@@ -68,6 +68,7 @@ class RunResult:
     wall_time_s: float = 0.0
     ledger: list[dict] = field(default_factory=list)
     events: list[dict] = field(default_factory=list)
+    meta: dict = field(default_factory=dict)      # controller audit, lessons, skills, ...
 
 
 class Session:
@@ -84,6 +85,11 @@ class Session:
         self.events: list[dict] = []
         self.revision = 0
         self.started = time.perf_counter()
+        self.meta: dict[str, Any] = {}
+        # facts the commit controller reported as changed -> ledger length at that point
+        self.stale: dict[str, int] = {}
+        self.first_report: VerificationReport | None = None  # trusted; used for learning
+        self.hints: dict[str, Any] = {}  # structured copies for the mock model (lesson codes)
         self.log("task_start", objective=env.objective, variant=variant, model=provider.model)
 
     def log(self, event: str, **payload: Any) -> None:
@@ -124,11 +130,27 @@ class Session:
             for key in evidence.authoritative_keys:
                 if key in evidence.content:
                     fact_evidence[key] = evidence.evidence_id
-        return {"domain": env.domain, "observed": env.ledger.observed_facts(),
+        view = {"domain": env.domain, "observed": env.ledger.observed_facts(),
                 "fact_evidence": fact_evidence, "public": env.public_view(),
                 "calls_made": [(e.tool, e.args) for e in env.ledger],
                 "run_seed": [env.task_id, self.repetition],
-                "revision": self.revision, "needs_certificate": self.needs_certificate, **extra}
+                "revision": self.revision, "needs_certificate": self.needs_certificate,
+                **self.hints, **extra}
+        refresh = self.refresh_calls(env) if extra.get("purpose") != "replay" else []
+        if refresh:
+            view["refresh_calls"] = refresh
+        return view
+
+    def refresh_calls(self, env: Environment) -> list[tuple[str, dict]]:
+        """Tool calls that would re-observe facts reported as changed (only the
+        deterministic mock model reads these; a real model reads the feedback)."""
+        calls: list[tuple[str, dict]] = []
+        for key, step in self.stale.items():
+            latest = next((e for e in reversed(list(env.ledger))
+                           if key in e.authoritative_keys and key in e.content), None)
+            if latest is not None and latest.step <= step and (latest.tool, latest.args) not in calls:
+                calls.append((latest.tool, dict(latest.args)))
+        return calls
 
     # --- model calls -----------------------------------------------------------
     def ask(self, purpose: str, messages: list[dict], view: dict) -> dict | None:

@@ -1,0 +1,13 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 6 requests, 4223 tokens
+stock on the shelf: 20; teams A and B each want 12
+  team A: model proposes purchase, verified, permit issued
+  team B: model proposes purchase, verified, permit issued
+  commit A: executed 
+  commit B: blocked stale_state, value_mismatch:stock, stock_insufficient
+stock now: 8; orders: 1
+team B re-proposes from the current state: reject -> executed
+
+A lost reply: the order went through but the caller never heard.
+  retry with the same permit: blocked
+    invalid_or_reused_permit, already_committed, value_mismatch:stock
+  reconcile from the system of record: 1 order for C

@@ -1,0 +1,36 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 65 requests, 48382 tokens
+Training stream (each task sees the lessons learned so far):
+  T1  valid        first pass yes broke: -
+  T2  low_stock    first pass yes broke: -
+  T3  unapproved   first pass yes broke: -
+  T4  over_limit   first pass no  broke: over_approval_limit
+  T5  valid        first pass no  broke: -
+  T6  email_stock  first pass no  broke: stock_unknown, unauthoritative
+  T7  low_stock    first pass yes broke: -
+  T8  over_limit   first pass no  broke: over_approval_limit
+      -> lesson promoted: over_approval_limit
+  T9  unapproved   first pass yes broke: -
+  T10 stale_quote  first pass no  broke: stale_quote
+  T11 email_stock  first pass no  broke: stock_unknown, unauthoritative
+      -> lesson promoted: stock_unknown
+      -> lesson promoted: unauthoritative
+  T12 stale_quote  first pass no  broke: stale_quote
+      -> lesson promoted: stale_quote
+
+Lessons in memory (support: source requests):
+  over_approval_limit 2: T4,T8
+  stale_quote         2: T10,T12
+  stock_unknown       2: T6,T11
+  unauthoritative     2: T6,T11
+
+Held-out requests, memory frozen:
+  kind          first pass, no memory  with lessons
+  valid                           3/3           3/3
+  over_limit                      0/3           3/3
+  email_stock                     0/3           2/3
+  stale_quote                     2/3           3/3
+  unapproved                      3/3           2/3
+  low_stock                       3/3           3/3
+  no memory  first pass 11/18, correct in the end 18/18, model calls 25
+  lessons    first pass 16/18, correct in the end 18/18, model calls 20
+  first-pass gain +0.28 per task (95% interval +0.00 to +0.56)

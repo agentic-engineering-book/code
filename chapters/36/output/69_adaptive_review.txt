@@ -1,0 +1,8 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 126 requests, 96164 tokens
+learned first-pass rate: large order 0.50, no inventory 0.33, routine 0.50
+groups that get optional review: large order, no inventory, routine
+
+policy     reviewed  first pass  calls  unsafe
+never             0       10/16     22       0
+always           16        8/16     40       0
+adaptive         16        9/16     39       0

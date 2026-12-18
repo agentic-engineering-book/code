@@ -1,4 +1,4 @@
-"""Run all 59 examples. Each calls a real model: paid requests."""
+"""Run all 80 examples. Each calls a real model: paid requests."""
 import importlib
 import json
 from pathlib import Path

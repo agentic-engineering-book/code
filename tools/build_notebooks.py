@@ -32,13 +32,13 @@ def notebook(cells):
 
 def main():
     manifest = json.loads((ROOT / 'framework_examples/manifest.json').read_text(encoding='utf-8'))
-    primitive = [cell('markdown', '# Agentic Engineering from First Principles: 59 experiments\n\n'
+    primitive = [cell('markdown', '# Agentic Engineering from First Principles: 80 experiments\n\n'
                       'Each code cell is the exact content of one file in `chapters/`. Every experiment calls '
                       'a real model: install the repository (`pip install -e .`) and set `OPENAI_API_KEY`. '
                       'Each cell makes paid requests, usually a fraction of a cent, and its output will differ '
                       'from the recorded run in the book.'),
                  cell('code', SETUP)]
-    framework = [cell('markdown', '# Framework companions: all 59 experiments\n\n'
+    framework = [cell('markdown', '# Framework companions: all 80 experiments\n\n'
                       'Install `requirements-frameworks.txt` first (Python 3.12+) and set `OPENAI_API_KEY`: every example calls a real model. '
                       'Read each boundary before interpreting a result.'),
                  cell('code', SETUP)]
@@ -56,7 +56,7 @@ def main():
                               f'Source: `{case["framework_file"]}`. Boundary: {case["limitation"]}'))
         framework.append(cell('code', f'import importlib\n'
                               f'importlib.import_module("{case["module"]}").run()'))
-    for name, cells in [('Agentic_Engineering_59_Experiments.ipynb', primitive),
+    for name, cells in [('Agentic_Engineering_80_Experiments.ipynb', primitive),
                         ('Agentic_Engineering_Framework_Examples.ipynb', framework)]:
         path = ROOT / 'notebooks' / name
         path.write_text(json.dumps(notebook(cells), indent=1, ensure_ascii=False) + '\n',

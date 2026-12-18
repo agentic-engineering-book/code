@@ -20,6 +20,7 @@ def _suppliers(facts: dict) -> list[str]:
 class ProcurementDomain(DomainAdapter):
     name = "procurement"
     role = "a procurement agent for a company's purchasing department"
+    policy_version = "procurement/1"
     procedure_text = """1. If at least one supplier satisfies P1-P5, approve_purchase from the compliant supplier with the lowest total cost (P6).
 2. Otherwise, if a supplier violates no rule but a fact needed for P1-P5 is not on file, request_information for that supplier.
 3. Otherwise, if a supplier satisfies every rule except P2 and its total exceeds the budget by at most 10%, escalate it (P7).

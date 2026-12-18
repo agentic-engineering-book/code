@@ -21,10 +21,16 @@ def find_contradictions(draft: ExplanationDraft, ledger: EvidenceLedger, domain:
                                  status=status, reasons=reasons))
 
     for claim in draft.claims:
-        # A stated fact that disagrees with any authoritative observation.
+        # A stated fact that disagrees with any authoritative observation of its current
+        # value. Observations superseded by a later, different authoritative value (the
+        # world changed and the agent looked again) no longer count; in a static
+        # environment every authoritative observation of a fact agrees, so all count.
         if isinstance(claim, FactClaim):
-            for evidence, authoritative in ledger.fact_sources(claim.fact):
-                if authoritative and not values_equal(evidence.content[claim.fact], claim.value):
+            sources = [e for e, authoritative in ledger.fact_sources(claim.fact) if authoritative]
+            current = sources[-1].content[claim.fact] if sources else None
+            for evidence in sources:
+                if (values_equal(evidence.content[claim.fact], current)
+                        and not values_equal(evidence.content[claim.fact], claim.value)):
                     add(claim.id, claim.kind, "contradicted", [
                         f"{evidence.evidence_id} records {claim.fact}="
                         f"{evidence.content[claim.fact]!r}"])

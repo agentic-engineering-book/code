@@ -1,0 +1,8 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 40 requests, 29026 tokens
+retention suite         lessons  escalate  first pass  correct
+before the candidate         0     0/8      6/8       8/8
+candidate (canary)           1     8/8      0/8       6/8
+retention fell from 6 to 0: quarantined
+after quarantine             0     0/8      6/8       8/8
+history kept: escalate_large_orders v1, quarantined
+  from incident-17 (incident review)

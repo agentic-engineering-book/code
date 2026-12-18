@@ -10,8 +10,14 @@ pipeline has something to catch:
 * ``rationalise`` - (post-hoc explanations only) names the wrong decisive factor
 
 Errors are made on the first attempt only; after verifier or policy feedback
-the mock gathers everything and decides correctly. Results produced with this
-model are NOT evidence about any real language model.
+the mock gathers everything and decides correctly. When a commit controller
+reports facts as changed, the mock observes them again before deciding.
+
+With ``heed_lessons=True`` (off by default) the mock skips a seeded error when
+the lessons in its context name the failure that error would cause. That only
+exercises the memory pipeline end to end. Results produced with this model are
+NOT evidence about any real language model, and a lesson "working" on the mock
+says nothing about whether it helps a real one.
 """
 
 from __future__ import annotations
@@ -27,6 +33,10 @@ from ecaa.providers.base import ModelRequest, ModelResponse, Provider
 
 ERROR_RATES = {"misread": 0.2, "fabricate": 0.15, "skip": 0.15}
 RATIONALISE_RATE = 0.35
+# Lesson-code prefixes that, with heed_lessons=True, stop the mock making an error.
+HEEDED = {"fabricate": ("provenance:fabricated_evidence",),
+          "misread": ("provenance:wrong_value", "contradiction:fact_mismatch",
+                      "numeric:wrong_result", "policy:wrong_status", "policy_gate:")}
 
 
 def _rng(*parts: Any) -> random.Random:
@@ -40,9 +50,10 @@ class MockProvider(Provider):
     deterministic = True
 
     def __init__(self, error_rates: dict[str, float] | None = None,
-                 rationalise_rate: float = RATIONALISE_RATE):
+                 rationalise_rate: float = RATIONALISE_RATE, heed_lessons: bool = False):
         self.error_rates = ERROR_RATES if error_rates is None else error_rates
         self.rationalise_rate = rationalise_rate
+        self.heed_lessons = heed_lessons
 
     def _error(self, view: dict) -> str | None:
         if view.get("revision", 0) > 0 or view.get("purpose") == "replay":
@@ -52,6 +63,9 @@ class MockProvider(Provider):
         for name, rate in self.error_rates.items():
             cumulative += rate
             if draw < cumulative:
+                if self.heed_lessons and any(code.startswith(HEEDED.get(name, ()))
+                                             for code in view.get("lessons", [])):
+                    return None
                 return name
         return None
 
@@ -73,6 +87,9 @@ class MockProvider(Provider):
                              output_tokens=len(text) // 4, model=self.model)
 
     def _step(self, domain: DomainAdapter, view: dict) -> dict:
+        if view.get("refresh_calls"):  # the commit controller reported changed facts
+            tool, args = view["refresh_calls"][0]
+            return {"type": "tool_call", "tool": tool, "args": args}
         error = self._error(view)
         observed = dict(view["observed"])
         made = {(t, json.dumps(a, sort_keys=True)) for t, a in view.get("calls_made", [])}

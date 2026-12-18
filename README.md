@@ -1,6 +1,6 @@
 # Agentic Engineering from First Principles - Companion Code
 
-59 executable experiments across 30 chapters, built on a tiny provider-neutral
+80 executable experiments across 40 chapters, built on a tiny provider-neutral
 educational kernel (`agentic/`). Every experiment file is printed in full in its
 chapter, together with its real output.
 
@@ -25,6 +25,20 @@ experiments only when `BOOK_LIVE_TESTS=1`.
 `agentic/model.py` keeps two deterministic stand-ins, `ScriptedModel` and
 `PolicyModel`, for the offline tests. They do not measure any real model.
 
+## Explainable, controlled and continually learning agents (Chapters 31-40)
+
+Experiments 60-80 share two kernel modules. `agentic/ecaa.py` holds the
+procurement domain, the certificate a model must propose with its action, the
+verifier that checks every claim against the records and the rules, and the
+`Controller`: the only path to an effect, which issues a single-use permit
+bound to the certificate, the state of the records, the policy version and an
+expiry time. `agentic/lifelong.py` adds what a frozen model can learn from:
+a SQLite experience store whose lessons come only from rules the verifier saw
+broken, a registry for verified skills built from deterministic steps,
+calibration per group, and a paired bootstrap. The model proposes; the
+controller decides what may run. `tests/test_ecaa.py` checks these guarantees
+offline.
+
 ## Live-model experiments
 
 `agentic/live.py` connects the same `Agent` loop to a real model through any
@@ -43,7 +57,7 @@ of the model. Rerunning will give somewhat different numbers.
 
 ## Framework implementations
 
-All 59 experiments also have runnable LangChain core / LangGraph companions.
+All 80 experiments also have runnable LangChain core / LangGraph companions.
 Like the experiments, they call a real model (`OPENAI_API_KEY`, paid
 requests). See [the framework guide](framework_examples/README.md) for
 installation, pinned versions, and the boundaries of each example.
@@ -51,7 +65,7 @@ installation, pinned versions, and the boundaries of each example.
 ```bash
 python -m pip install -r requirements-frameworks.txt   # Python 3.12+
 python -m framework_examples.02_llm_to_agent
-python -m framework_examples.run_all             # all 59: many paid requests
+python -m framework_examples.run_all             # all 80: many paid requests
 ```
 
 ## Agent Studio

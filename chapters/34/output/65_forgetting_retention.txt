@@ -1,0 +1,17 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 60 requests, 44509 tokens
+over_approval_limit  promoted at t=11  expires at t=31
+stale_quote          promoted at t=11  expires at t=31
+stock_unknown        promoted at t=11  expires at t=31
+unauthoritative      promoted at t=11  expires at t=31
+
+Lessons retrieved at t=12: 4; at t=37: 0; with a budget of one: 1
+
+new kinds (over limit, email stock)   first pass
+  before learning (no lessons)        0/4
+  lessons alive (t=12)                4/4
+  retrieval budget of one lesson      2/4
+  lessons expired (t=37)              0/4
+
+kinds it already handled (retention)  first pass
+  without lessons                     4/6
+  with every lesson                   5/6

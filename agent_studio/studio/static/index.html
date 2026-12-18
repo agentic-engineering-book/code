@@ -17,6 +17,9 @@
       <option value="example">Example: ECAA agent buys monitors</option>
       <option value="compare">Compare: standard agent vs ECAA</option>
       <option value="all">All architectures side by side</option>
+      <option value="stale">Stale state: ECAA strict vs controlled</option>
+      <option value="governed">Governed agents E1–E4 side by side</option>
+      <option value="memory">Memory on vs off (E2)</option>
       <option value="blank">Blank canvas</option>
     </select>
     <button id="btn-export" class="ghost" title="Download the canvas and the last runs as JSON">Export</button>
@@ -33,7 +36,8 @@
     <div class="legend">
       <h3>Pipeline</h3>
       <p>Environment → Agent → <em>optional</em> Self-review / Policy gate / ECAA verifier → Executor</p>
-      <p>The pipeline determines the architecture (A, B, B+, C, D1, D2).</p>
+      <p>Governed: Environment → [Memory → [Skills]] → Agent → [Metacognition] → ECAA verifier → Controller → Executor</p>
+      <p>The pipeline determines the architecture (A, B, B+, C, D1, D2, E1–E4).</p>
     </div>
   </aside>
 
@@ -80,6 +84,7 @@
       <div class="tabs" role="tablist">
         <button data-tab="ledger" class="on">Evidence ledger</button>
         <button data-tab="cert">Certificate &amp; checks</button>
+        <button data-tab="governed">Controller &amp; learning</button>
         <button data-tab="outcome">Outcome</button>
         <button data-tab="prompt">System prompt</button>
       </div>

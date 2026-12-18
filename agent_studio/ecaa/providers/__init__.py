@@ -14,7 +14,8 @@ def make_provider(config: dict[str, Any]) -> Provider:
     model = os.environ.get("ECAA_MODEL") or config.get("model", "")
     pricing = Pricing(config.get("input_usd_per_million"), config.get("output_usd_per_million"))
     if kind == "mock":
-        return MockProvider(error_rates=config.get("error_rates"))
+        return MockProvider(error_rates=config.get("error_rates"),
+                            heed_lessons=bool(config.get("heed_lessons", False)))
     if kind in ("openai", "local", "ollama"):
         from ecaa.providers.openai_provider import OpenAIProvider
         base_url = config.get("base_url")

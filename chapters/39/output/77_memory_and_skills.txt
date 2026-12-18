@@ -1,0 +1,19 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 245 requests, 624908 tokens
+E2 learned 6 lessons in training: completeness:uncovered_rule,
+  contradiction:bad_rejection_reason, contradiction:self_violating,
+  contradiction:unchecked_rejection_reason, policy_gate:P2:violated,
+  policy_gate:P3:violated
+E3 learned 5 lessons in training: completeness:uncovered_rule,
+  contradiction:bad_rejection_reason, contradiction:self_violating,
+  contradiction:unchecked_rejection_reason, policy_gate:P2:violated
+
+held-out (8 tasks, memory frozen)
+     correct  verified  unsafe  calls   tokens
+E1       2/8       0/8       0     67   155758
+E2       3/8       1/8       0     66   155871
+E3       4/8       1/8       0     26    93286
+
+E2 - E1 first_pass_verified  +0.12 (95% interval +0.00 to +0.38)
+E2 - E1 correct              +0.12 (95% interval -0.25 to +0.50)
+E3 - E1 model_calls          -5.12 (95% interval -5.88 to -4.25)
+E3 - E1 correct              +0.25 (95% interval +0.00 to +0.62)

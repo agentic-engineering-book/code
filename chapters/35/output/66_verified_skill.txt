@@ -1,0 +1,19 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 50 requests, 36388 tokens
+rules broken in training: over_approval_limit, stale_quote, stock_unknown,
+  unauthoritative
+model's procedure 'procurement_check_overapproval_stale_stock_authority':
+  compute_total, check_approval_limit, check_quote_age, check_stock_source,
+  list_required_facts
+admission: admitted
+
+findings for H1 (over_limit):
+  total = 4 x 27200 = R108,800
+  total R108,800 is above the R100,000 approval limit
+  quote is 20 days old (current; limit 30)
+  inventory record INV-H1 shows stock 21
+  a purchase must cite: unit_price=27200 (Q-H1), delivery_days=4 (Q-H1),
+    approved=True (Q-H1), meets_spec=True (Q-H1), quote_age_days=20 (Q-H1),
+    stock=21 (INV-H1)
+
+no skill         first pass 5/12, correct 12/12, model calls 19
+admitted skill   first pass 12/12, correct 12/12, model calls 12

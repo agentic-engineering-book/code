@@ -87,3 +87,32 @@ SELF_REVIEW = ("Review your decision and certificate against the observations an
                "If anything is wrong or unsupported, reply with a corrected decision object "
                "(you may also call a tool first). If everything is right, reply with the same "
                "decision object again.")
+
+
+# --- governed variants (E1 to E4) ------------------------------------------------------
+def controller_feedback(label: str, failures: list[str], stale: list[str]) -> str:
+    text = (f"EXECUTION BLOCKED by the commit controller for {label}; nothing was executed:\n- "
+            + "\n- ".join(failures[:8]))
+    if stale:
+        text += ("\nThese facts changed after you observed them: " + ", ".join(stale)
+                 + ". Observe them again with the tools before deciding.")
+    return text + ("\nYour next decision is verified again. You may call tools, choose another "
+                   "action, or abstain. Reply with one JSON object.")
+
+
+def lessons_block(lessons: list[dict]) -> str:
+    lines = [f"- {lesson['text']}" for lesson in lessons]
+    return ("LESSONS FROM PAST TASKS (rule statements from the policy owner, selected because "
+            "earlier certificates broke them; they do not replace the policy)\n" + "\n".join(lines))
+
+
+def skills_block(skills: list) -> str:
+    lines = [f"- {skill.describe()}" for skill in skills]
+    return ("VERIFIED PROCEDURES (advisory: read-only steps that were tested before admission; "
+            "any action still goes through verification and the commit controller)\n"
+            + "\n".join(lines))
+
+
+def skill_note(names: list[str]) -> str:
+    return ("The verified procedure " + ", ".join(names) + " has already gathered the official "
+            "records below. Cite them like any observation and gather anything else you need.")

@@ -411,5 +411,152 @@
     "name": "reward_optimization",
     "file": "chapters/30/59_reward_optimization.py",
     "framework_file": "framework_examples/59_reward_optimization.py"
+  },
+  {
+    "experiment": 60,
+    "chapter": 31,
+    "name": "explanation_contract",
+    "file": "chapters/31/60_explanation_contract.py",
+    "framework_file": "framework_examples/60_explanation_contract.py"
+  },
+  {
+    "experiment": 61,
+    "chapter": 31,
+    "name": "explain_vs_verify",
+    "file": "chapters/31/61_explain_vs_verify.py",
+    "framework_file": "framework_examples/61_explain_vs_verify.py"
+  },
+  {
+    "experiment": 62,
+    "chapter": 32,
+    "name": "commit_boundary",
+    "file": "chapters/32/62_commit_boundary.py",
+    "framework_file": "framework_examples/62_commit_boundary.py"
+  },
+  {
+    "experiment": 63,
+    "chapter": 33,
+    "name": "continual_learning",
+    "file": "chapters/33/63_continual_learning.py",
+    "framework_file": "framework_examples/63_continual_learning.py"
+  },
+  {
+    "experiment": 64,
+    "chapter": 34,
+    "name": "memory_forms",
+    "file": "chapters/34/64_memory_forms.py",
+    "framework_file": "framework_examples/64_memory_forms.py"
+  },
+  {
+    "experiment": 65,
+    "chapter": 34,
+    "name": "forgetting_retention",
+    "file": "chapters/34/65_forgetting_retention.py",
+    "framework_file": "framework_examples/65_forgetting_retention.py"
+  },
+  {
+    "experiment": 66,
+    "chapter": 35,
+    "name": "verified_skill",
+    "file": "chapters/35/66_verified_skill.py",
+    "framework_file": "framework_examples/66_verified_skill.py"
+  },
+  {
+    "experiment": 67,
+    "chapter": 35,
+    "name": "unsafe_skills",
+    "file": "chapters/35/67_unsafe_skills.py",
+    "framework_file": "framework_examples/67_unsafe_skills.py"
+  },
+  {
+    "experiment": 68,
+    "chapter": 36,
+    "name": "confidence_calibration",
+    "file": "chapters/36/68_confidence_calibration.py",
+    "framework_file": "framework_examples/68_confidence_calibration.py"
+  },
+  {
+    "experiment": 69,
+    "chapter": 36,
+    "name": "adaptive_review",
+    "file": "chapters/36/69_adaptive_review.py",
+    "framework_file": "framework_examples/69_adaptive_review.py"
+  },
+  {
+    "experiment": 70,
+    "chapter": 37,
+    "name": "exhaustive_check",
+    "file": "chapters/37/70_exhaustive_check.py",
+    "framework_file": "framework_examples/70_exhaustive_check.py"
+  },
+  {
+    "experiment": 71,
+    "chapter": 37,
+    "name": "concurrent_commits",
+    "file": "chapters/37/71_concurrent_commits.py",
+    "framework_file": "framework_examples/71_concurrent_commits.py"
+  },
+  {
+    "experiment": 72,
+    "chapter": 38,
+    "name": "poisoned_memory",
+    "file": "chapters/38/72_poisoned_memory.py",
+    "framework_file": "framework_examples/72_poisoned_memory.py"
+  },
+  {
+    "experiment": 73,
+    "chapter": 38,
+    "name": "policy_drift",
+    "file": "chapters/38/73_policy_drift.py",
+    "framework_file": "framework_examples/73_policy_drift.py"
+  },
+  {
+    "experiment": 74,
+    "chapter": 38,
+    "name": "regression_rollback",
+    "file": "chapters/38/74_regression_rollback.py",
+    "framework_file": "framework_examples/74_regression_rollback.py"
+  },
+  {
+    "experiment": 75,
+    "chapter": 39,
+    "name": "architecture_comparison",
+    "file": "chapters/39/75_architecture_comparison.py",
+    "framework_file": "framework_examples/75_architecture_comparison.py"
+  },
+  {
+    "experiment": 76,
+    "chapter": 39,
+    "name": "controlled_execution",
+    "file": "chapters/39/76_controlled_execution.py",
+    "framework_file": "framework_examples/76_controlled_execution.py"
+  },
+  {
+    "experiment": 77,
+    "chapter": 39,
+    "name": "memory_and_skills",
+    "file": "chapters/39/77_memory_and_skills.py",
+    "framework_file": "framework_examples/77_memory_and_skills.py"
+  },
+  {
+    "experiment": 78,
+    "chapter": 40,
+    "name": "governed_lifecycle",
+    "file": "chapters/40/78_governed_lifecycle.py",
+    "framework_file": "framework_examples/78_governed_lifecycle.py"
+  },
+  {
+    "experiment": 79,
+    "chapter": 40,
+    "name": "second_organization",
+    "file": "chapters/40/79_second_organization.py",
+    "framework_file": "framework_examples/79_second_organization.py"
+  },
+  {
+    "experiment": 80,
+    "chapter": 40,
+    "name": "incident_recovery",
+    "file": "chapters/40/80_incident_recovery.py",
+    "framework_file": "framework_examples/80_incident_recovery.py"
   }
 ]

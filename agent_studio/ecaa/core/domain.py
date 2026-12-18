@@ -41,6 +41,7 @@ class DomainAdapter(ABC):
     name: str = "domain"
     role: str = "an operations agent"
     procedure_text: str = ""
+    policy_version: str = "1"  # bumped by the policy owner whenever a rule changes
 
     # --- public description -------------------------------------------------
     @abstractmethod

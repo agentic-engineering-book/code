@@ -1,0 +1,10 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 48 requests, 34237 tokens
+group            n   stated  learned  actual
+large order      6     0.89     0.40    0.50
+no inventory     6     0.90     0.25    0.17
+routine         12     0.89     0.58    0.67
+
+Brier score on the held-out tasks (lower is better):
+  model's stated confidence   0.367
+  learned per group           0.216
+  one rate for all tasks      0.256

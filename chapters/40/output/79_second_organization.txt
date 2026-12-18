@@ -1,0 +1,13 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 150 requests, 111030 tokens
+lessons learned in organization A:
+  over_approval_limit
+
+organization B, memory used    over limit       stale       email       valid
+nothing carried over                  0/6         3/6         1/6         2/6
+A's lessons, word for word            0/6         0/6         0/6         6/6
+A's rules, B's limits                 6/6         0/6         0/6         0/6
+
+first proposals for the valid requests (the answer is purchase):
+  nothing carried over         request info 4, purchase 2
+  A's lessons, word for word   purchase 6
+  A's rules, B's limits        escalate 6

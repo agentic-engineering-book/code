@@ -1,6 +1,6 @@
 # Framework companions
 
-Each of the 59 experiments in Chapters 1 to 30 has a separate runnable
+Each of the 80 experiments in Chapters 1 to 40 has a separate runnable
 framework version. LangChain core supplies model, prompt, tool, retrieval,
 runnable, and callback interfaces; `langchain-openai` supplies the real chat
 model. LangGraph supplies graphs, routing, reducers, checkpointing, stores,
@@ -20,7 +20,7 @@ python -m pip install -r requirements-frameworks.txt
 python -m pip install -e .
 # set OPENAI_API_KEY in your environment (never commit it)
 python -m framework_examples.22_react
-python -m framework_examples.run_all        # all 59: many paid requests
+python -m framework_examples.run_all        # all 80: many paid requests
 python -m pytest -q                         # graph tests only
 BOOK_LIVE_TESTS=1 python -m pytest -q       # also runs every example
 ```
@@ -43,6 +43,18 @@ computer use (55) grounds actions on a toy screen, not a real display; and
 policy selection (57-59) does not train weights. The framework manages
 interfaces and orchestration; provider behavior, security, protocol transport,
 real environment control, and validated learning require additional systems.
+
+Experiments 60 to 80 (Chapters 31 to 40) wire the book's own governance
+kernel into LangGraph. The verifier, the commit controller, the experience
+store, the skill registry and the calibration in `agentic/ecaa.py` and
+`agentic/lifelong.py` are application code; the frameworks supply the model
+(`ChatOpenAI` with the propose tool bound), the graphs and their routing,
+parallel supersteps, `InMemoryStore` namespaces, and `interrupt()` with a
+checkpointer. `governed.py` holds the shared pieces: the proposer adapter,
+the observe-propose-commit graph and an approval graph that pauses before
+a purchase. No node can commit except through the controller. Each example
+uses a handful of requests (two to five per condition), so its numbers
+illustrate a mechanism and are not measurements.
 
 Working memory and stores use in-memory implementations. They demonstrate
 APIs, not restart-safe storage. One recorded run of a model is evidence about

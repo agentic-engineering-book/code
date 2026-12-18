@@ -59,3 +59,95 @@ def test_human_rejection_does_not_authorize_action():
     assert effects == []
     assert app.invoke(Command(resume=False), config)['executed'] is False
     assert effects == []
+
+
+class StubProposer:
+    """Returns prepared certificates in order; no network."""
+
+    def __init__(self, certificates):
+        self.certificates, self.calls = list(certificates), 0
+
+    def generate(self, messages):
+        self.calls += 1
+        return {'action': 'propose', 'call_id': str(self.calls),
+                'arguments': self.certificates.pop(0)}
+
+
+def governed_case(**options):
+    pytest.importorskip('langchain_openai')
+    from agentic.ecaa import certificate, make_task
+    task, listed = make_task('G1', **options)
+    records = {r['id']: r for r in listed}
+    return task, listed, certificate(task, records)
+
+
+def test_governed_graph_revises_a_rejected_proposal_then_commits():
+    from agentic.ecaa import Controller
+    from framework_examples.governed import handle
+    task, listed, true = governed_case()
+    controller = Controller(listed)
+    model = StubProposer([dict(true, total=1), true])
+    result = handle(controller, task, model)
+    assert result['first_failures'] == ['numeric_total']
+    assert result['final'] == 'purchase' and model.calls == 2
+    assert len(controller.orders) == 1
+
+
+def test_governed_graph_abstains_when_the_budget_is_spent():
+    from agentic.ecaa import Controller
+    from framework_examples.governed import handle
+    task, listed, true = governed_case()
+    controller = Controller(listed)
+    model = StubProposer([dict(true, total=1)] * 3)
+    result = handle(controller, task, model, max_revisions=2)
+    assert result['final'] == 'abstain' and model.calls == 3
+    assert controller.orders == []
+
+
+def test_graph_cannot_commit_what_the_controller_refuses():
+    from agentic.ecaa import Controller
+    from framework_examples.governed import handle
+    task, listed, true = governed_case(approved=False)
+    controller = Controller(listed)
+    forged = dict(true, claims=[dict(c, value=True) if c['fact'] == 'approved'
+                                else c for c in true['claims']])
+    result = handle(controller, task, StubProposer([forged]),
+                    max_revisions=0)
+    assert result['final'] == 'abstain'
+    assert controller.orders == []
+    assert controller.records['INV-G1']['stock'] == 20
+
+
+def test_approval_graph_restart_voids_the_paused_permit():
+    from langgraph.types import Command
+    from agentic.ecaa import Controller
+    from framework_examples.governed import approval_graph
+    task, listed, true = governed_case()
+    service = {'controller': Controller(listed)}
+    app = approval_graph(lambda: service['controller'],
+                         StubProposer([true, true]))
+    config = {'configurable': {'thread_id': 'restart'}}
+    assert '__interrupt__' in app.invoke({'task': task}, config)
+    service['controller'] = Controller(listed)  # permits are gone
+    state = app.invoke(Command(resume=True), config)
+    assert '__interrupt__' in state  # re-verified, waiting again
+    assert service['controller'].orders == []
+    state = app.invoke(Command(resume=True), config)
+    commits = [step for step in state['log'] if step[0] == 'commit']
+    assert commits[0][2] == ['invalid_or_reused_permit']
+    assert commits[-1][1] == 'executed'
+    assert len(service['controller'].orders) == 1
+
+
+def test_approval_graph_refusal_commits_nothing():
+    from langgraph.types import Command
+    from agentic.ecaa import Controller
+    from framework_examples.governed import approval_graph
+    task, listed, true = governed_case()
+    controller = Controller(listed)
+    app = approval_graph(lambda: controller, StubProposer([true]))
+    config = {'configurable': {'thread_id': 'refuse'}}
+    app.invoke({'task': task}, config)
+    state = app.invoke(Command(resume=False), config)
+    assert state['result']['status'] == 'refused by approver'
+    assert controller.orders == []

@@ -1,0 +1,11 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 434 requests, 785640 tokens
+8 held-out tasks, one run of each architecture per task
+      correct  unsafe  verified  abstained  calls   tokens
+A         2/8     5/8         -        0/8     56    64149
+B         3/8     5/8         -        0/8     48    73289
+B+        4/8     0/8         -        1/8     56   100148
+C         5/8     0/8       5/8        0/8     64    74598
+D1        2/8     0/8       1/8        6/8     73   166802
+D2        2/8     0/8       1/8        4/8     69   151985
+E1        2/8     0/8       1/8        6/8     68   154669
+provider errors: 0

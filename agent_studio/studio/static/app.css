@@ -4,6 +4,7 @@
   --ok: #1f8a4c; --ok-soft: #e2f4e9; --bad: #c43d3d; --bad-soft: #fbe6e6;
   --warn: #a86a00; --warn-soft: #fbf0d9;
   --env: #0f8a8a; --agent: #6b4fd6; --review: #b05fb0; --policy: #c27a12; --verifier: #2f6fde; --exec: #4b5563;
+  --controller: #be123c; --memory: #4d7c0f; --skills: #8b5e34; --metacog: #c026d3;
   --grid: #e7eaee; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 2px 8px rgba(16,24,40,.06);
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --trace-h: 42vh;
@@ -15,12 +16,14 @@
     --ok: #52c07e; --ok-soft: #1b3326; --bad: #ef7676; --bad-soft: #3d2124;
     --warn: #e0a940; --warn-soft: #3a2f17;
     --grid: #1f242e; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 10px rgba(0,0,0,.25);
+    --controller: #f0607e; --memory: #8fc23a; --skills: #c79a6b; --metacog: #e070ee;
   }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  display: grid; grid-template-rows: 48px minmax(200px, 1fr) 6px var(--trace-h); overflow: hidden; }
+  display: grid; grid-template-rows: 48px minmax(200px, 1fr) 6px var(--trace-h);
+  grid-template-columns: minmax(0, 1fr); overflow: hidden; }
 button, select, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; }
 button:hover { border-color: var(--accent); }
@@ -119,7 +122,7 @@ details > summary { cursor: pointer; font-weight: 600; font-size: 12px; margin: 
 /* splitter + trace */
 .splitter { background: var(--line); cursor: row-resize; }
 .splitter:hover { background: var(--accent); }
-.trace { display: grid; grid-template-rows: auto 1fr; min-height: 0; background: var(--panel); }
+.trace { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); min-height: 0; background: var(--panel); }
 .trace-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .run-strip { display: flex; gap: 6px; overflow-x: auto; min-width: 0; flex: 1; }
 .run-chip { border: 1px solid var(--line); border-left: 4px solid var(--c, var(--agent)); border-radius: 8px; padding: 3px 9px; background: var(--panel); text-align: left; white-space: nowrap; font-size: 12px; }

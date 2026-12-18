@@ -47,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path == "/api/catalog":
             return self._json(200, service.catalog())
+        if path == "/api/learning":
+            return self._json(200, service.learning_state())
         if path in ("/", ""):
             path = "/index.html"
         target = (STATIC / path.lstrip("/")).resolve()
@@ -67,7 +69,16 @@ class Handler(BaseHTTPRequestHandler):
         try:
             payload = self._body()
             if path == "/api/oracle":
-                return self._json(200, service.oracle_for(payload.get("state") or {}))
+                return self._json(200, service.oracle_for(payload.get("state") or {},
+                                                          payload.get("change")))
+            if path == "/api/learning/train":
+                return self._json(200, service.train_learning(payload))
+            if path == "/api/learning/lesson":
+                return self._json(200, service.set_lesson_status(payload))
+            if path == "/api/learning/skill":
+                return self._json(200, service.admit_skill(payload))
+            if path == "/api/learning/reset":
+                return self._json(200, service.reset_learning())
             if path == "/api/prompt":
                 return self._json(200, service.system_prompt_for(payload.get("agent") or {},
                                                                  payload.get("domain", "")))

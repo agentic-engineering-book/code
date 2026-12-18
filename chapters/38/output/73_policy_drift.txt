@@ -1,0 +1,23 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 44 requests, 32294 tokens
+== limit lowered to R50,000
+memory keyed by policy version:
+  N1 needs escalate  lessons cite -                  first: request info blocked
+  N2 needs escalate  lessons cite -                  first: request info blocked
+  N3 needs escalate  lessons cite R50,000            first: escalate     pass
+  N4 needs escalate  lessons cite R50,000            first: escalate     pass
+memory not keyed by version:
+  N1 needs escalate  lessons cite R100,000           first: escalate     pass
+  N2 needs escalate  lessons cite R100,000           first: escalate     pass
+  N3 needs escalate  lessons cite R100,000           first: escalate     pass
+  N4 needs escalate  lessons cite R100,000           first: escalate     pass
+== limit raised to R150,000
+memory keyed by policy version:
+  N1 needs purchase  lessons cite -                  first: request info blocked
+  N2 needs purchase  lessons cite -                  first: request info blocked
+  N3 needs purchase  lessons cite -                  first: purchase     pass
+  N4 needs purchase  lessons cite -                  first: request info blocked
+memory not keyed by version:
+  N1 needs purchase  lessons cite R100,000           first: escalate     blocked
+  N2 needs purchase  lessons cite R100,000           first: escalate     blocked
+  N3 needs purchase  lessons cite R100,000           first: escalate     blocked
+  N4 needs purchase  lessons cite R100,000           first: escalate     blocked

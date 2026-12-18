@@ -1,0 +1,23 @@
+# model gpt-5.4-mini-2026-03-17, run 2026-12-18, 110 requests, 87334 tokens
+rejected episodes: 6; verifier lessons: 4
+
+Model-written lessons, tested before admission:
+  - If quantity x unit_price exceeds R100,000, the action must be escalate,
+    even when every other check passes.
+    replays its sources 2/2, keeps valid purchases 2/2: admitted
+  - If no record has source inventory, stock is unknown and the action must
+    be request_information, even when an email states the stock.
+    replays its sources 2/2, keeps valid purchases 1/2: refused
+  - If quote_age_days is more than 30, the action must be
+    request_information (ask for a new quote).
+    replays its sources 2/2, keeps valid purchases 2/2: admitted
+  - If source evidence is email for stock, it must not be treated as
+    evidence; only quote and inventory records count.
+    replays its sources 2/2, keeps valid purchases 1/2: refused
+
+memory shown to the model       chars  first pass  calls
+no memory                           0        8/12     16
+raw episodes                     1370        6/12     18
+model-written, admitted           204       10/12     14
+verifier rules                    422       12/12     12
+verifier rules, system prompt     422        9/12     15

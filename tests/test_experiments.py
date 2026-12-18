@@ -23,11 +23,11 @@ def is_live(script):
 def run(script):
     env = {**os.environ, 'PYTHONPATH': str(ROOT), 'PYTHONIOENCODING': 'utf-8'}
     return subprocess.run([sys.executable, str(script)], cwd=ROOT, env=env,
-                          capture_output=True, text=True, timeout=120)
+                          capture_output=True, text=True, timeout=900)
 
 
-def test_all_59_experiments_present():
-    assert len(SCRIPTS) == 59
+def test_all_80_experiments_present():
+    assert len(SCRIPTS) == 80
 
 
 @pytest.mark.parametrize('script', SCRIPTS, ids=lambda p: p.stem)

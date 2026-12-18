@@ -8,6 +8,10 @@ C  policy_verified     decide -> policy gate on committing actions -> execute/re
 D1 ecaa_strict         decide with certificate -> independent verification (+ counterfactual
                        replay) -> execute only on PASS, else revise / abstain
 D2 ecaa_adaptive       D with verification depth set by risk, evidence conflicts and reversibility
+
+E1 to E4 (D1 plus a commit controller, experience memory, verified skills and
+calibrated verification scheduling) live in ``ecaa.agents.governed`` and are
+registered in ``VARIANTS`` at the end of this module.
 """
 
 from __future__ import annotations
@@ -19,6 +23,7 @@ from dataclasses import replace
 from ecaa.agents import prompts
 from ecaa.agents.base import AgentConfig, Decision, RunResult, Session
 from ecaa.certificates.schema import ExplanationDraft, VerificationReport
+from ecaa.core.domain import DomainAdapter
 from ecaa.core.types import ABSTAIN, Action
 from ecaa.providers.base import Provider
 from ecaa.runtime.environment import Environment
@@ -39,11 +44,15 @@ class Agent:
             self.variant = name
 
     def run(self, env: Environment, provider: Provider, repetition: int = 0,
-            listener=None) -> RunResult:
+            listener=None, context: dict | None = None) -> RunResult:
+        if context is None:
+            context = self.context_for(env.domain, env.policy_version)
         session = Session(env, provider, self.variant, repetition,
-                          prompts.system_prompt(env.domain, self.with_certificate, self.verified),
+                          self.system_for(env.domain, context),
                           self.with_certificate, listener=listener)
+        self.prepare(session, context)
         final, executed, certificate, attempts = self.decide(session)
+        self.after_decide(session, final, attempts)
         session.log("run_end", final_action=final.label(), executed=executed)
         return RunResult(
             run_id=env.run_id, task_id=env.task_id, variant=self.variant, repetition=repetition,
@@ -51,13 +60,28 @@ class Agent:
             abstained=final.name == ABSTAIN, certificate=certificate, attempts=attempts,
             usage=session.usage, tool_calls=env.tool_calls, tool_errors=env.tool_errors,
             revisions=session.revision, wall_time_s=round(time.perf_counter() - session.started, 3),
-            ledger=env.ledger.snapshot(), events=session.events)
+            ledger=env.ledger.snapshot(), events=session.events, meta=session.meta)
+
+    # --- hooks (no-ops for A to D2; the governed variants E1 to E4 use them) ---------
+    def context_for(self, domain: DomainAdapter, policy_version: str) -> dict:
+        """What the agent carries into a run besides the task (lessons, skills)."""
+        return {}
+
+    def system_for(self, domain: DomainAdapter, context: dict) -> str:
+        return prompts.system_prompt(domain, self.with_certificate, self.verified)
+
+    def prepare(self, session: Session, context: dict) -> None:
+        """Runs after the session starts and before the first model turn."""
+
+    def after_decide(self, session: Session, final: Action, attempts: list[dict]) -> None:
+        """Runs after the decision is final (trusted learning updates)."""
 
     def decide(self, session: Session):
         raise NotImplementedError
 
     # helpers
     def _execute(self, session: Session, action: Action) -> dict:
+        outside_changes(session)
         outcome = session.env.execute(action)
         session.log("executed_action", action=action.label(), outcome=outcome)
         return outcome
@@ -288,6 +312,15 @@ def _conflicting_sources(session: Session) -> bool:
     return False
 
 
+def outside_changes(session: Session) -> list[dict]:
+    """Apply any outside change scheduled between the checked decision and the
+    effect (an experiment hook; nothing is scheduled in normal runs)."""
+    applied = session.env.fire("before_execution")
+    for change in applied:
+        session.log("state_change", **change)
+    return applied
+
+
 VARIANTS = {
     "A": StandardAgent, "B": ExplainFirstAgent, "B+": SelfCheckAgent, "C": PolicyVerifiedAgent,
     "D1": ECAAAgent, "D2": AdaptiveECAAAgent,
@@ -295,9 +328,18 @@ VARIANTS = {
 
 
 def make_agent(code: str, config: AgentConfig | None = None,
-               verifier: VerifierConfig | None = None, name: str | None = None) -> Agent:
-    return VARIANTS[code](config=config, verifier=verifier, name=name)
+               verifier: VerifierConfig | None = None, name: str | None = None,
+               **options) -> Agent:
+    """Build an agent. ``options`` are accepted by E1 to E4 only (for example
+    ``permit_ttl`` or ``learning``)."""
+    return VARIANTS[code](config=config, verifier=verifier, name=name, **options)
 
 
 def new_run_id() -> str:
     return uuid.uuid4().hex[:12]
+
+
+# E1 to E4 build on ECAAAgent above, so they are registered after it is defined.
+from ecaa.agents.governed import GOVERNED  # noqa: E402
+
+VARIANTS.update(GOVERNED)
