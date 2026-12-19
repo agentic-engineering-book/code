@@ -655,7 +655,7 @@
   "file": "chapters/31/60_explanation_contract.py",
   "framework_file": "framework_examples/60_explanation_contract.py",
   "module": "framework_examples.60_explanation_contract",
-  "concept": "A LangGraph graph routes a real model's proposal and certificate through the book's verify() before an execute node; three requests show a passing certificate and refusals for an email stock source and the approval limit, and edits to a true certificate show which claim checks fail",
+  "concept": "A LangGraph graph routes a real model's proposal and certificate through the book's verify() before an execute node; so only a certificate that passes can act; three requests (a valid order, stock known only from an email, and an order over the approval limit) are checked, and edits to a true certificate show which claim checks fail",
   "limitation": "Three requests and one run; the verifier and controller are the kernel's agentic/ecaa.py, not framework features.",
   "title": "Explanation as an execution contract"
  },
